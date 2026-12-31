@@ -6,9 +6,9 @@
   "binaryImportStatus": "complete",
   "summary": {
     "total": 56,
-    "keep": 41,
+    "keep": 42,
     "provisional": 0,
-    "remake": 15
+    "remake": 14
   },
   "provenance": {
     "generator": "ChatGPT image generation",
@@ -185,14 +185,34 @@
       "id": "caribbean-reef-octopus",
       "creatureId": "caribbean-reef-octopus",
       "name": "Caribbean reef octopus",
-      "path": "assets/source/creatures/caribbean-reef-octopus/candidate-v2.webp",
+      "path": "assets/source/creatures/caribbean-reef-octopus/candidate-v4.webp",
       "score": 8.0,
-      "status": "remake",
+      "status": "keep",
       "identity": "high",
       "ingestMode": "opaque-scene",
-      "qaNote": "Replacement v2: eight long arms, loose webbing, paired sucker rows visible on foreground arms, dark reddish-brown eyes and a green/blue skin state with red-brown mottling; avoids a generic studio red/brown octopus presentation.",
-      "bytes": 41300,
-      "sha256": "3239a22cc51de6c06747e556008458afd3d77aa24b1e1dbc2fe458f070d14639"
+      "qaNote": "Issue #60 integration: owner-approved candidate v4, a 1024x1024 lossless normalization of the approved v3 (LANCZOS re-derivation from v3 compared pixel for pixel: identical). Visually checked for eight arms with sucker rows and the blue-green, red-brown mottled skin at source and card scale. Approval/publication evidence: https://github.com/BenWassa/poseidon/pull/82. Historical numeric editorial score is retained; no new numeric score was assigned.",
+      "bytes": 1393276,
+      "sha256": "ec6e5d9692c6424001173f86032d32d73654234e1f086ec09d820ab516d033f0",
+      "previousCandidateMetadata": {
+        "path": "assets/source/creatures/caribbean-reef-octopus/candidate-v2.webp",
+        "score": 8.0,
+        "status": "remake",
+        "identity": "high",
+        "ingestMode": "opaque-scene",
+        "qaNote": "Replacement v2: eight long arms, loose webbing, paired sucker rows visible on foreground arms, dark reddish-brown eyes and a green/blue skin state with red-brown mottling; avoids a generic studio red/brown octopus presentation.",
+        "bytes": 41300,
+        "sha256": "3239a22cc51de6c06747e556008458afd3d77aa24b1e1dbc2fe458f070d14639"
+      },
+      "generator": "Owner-published AI-generated artwork",
+      "generationBatch": "issue-60-lane-a-integration",
+      "publishedOn": "2026-10-23",
+      "provenance": {
+        "sourceRevision": "assets/source/creatures/caribbean-reef-octopus/candidate-v4.webp",
+        "approvalEvidence": "https://github.com/BenWassa/poseidon/pull/82",
+        "integrationOn": "2026-12-31",
+        "transformation": "Exact immutable opaque 1024x1024 WebP input; deterministic canonical pipeline only.",
+        "rightsNote": "Owner-published generated source."
+      }
     },
     {
       "id": "french-angelfish",
