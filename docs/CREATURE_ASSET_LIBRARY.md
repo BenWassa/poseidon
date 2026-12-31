@@ -24,11 +24,11 @@ Do not delete immutable historical sources merely because they are superseded. R
 The curated Mexican-Caribbean catalogue contains **56 stable creature IDs**. Runtime-file coverage is complete; current visual approval and application display are not:
 
 - **56 mapped source-catalog entries**;
-- **40 current `keep` entries / 0 `provisional` / 16 `remake`**;
+- **45 current `keep` entries / 0 `provisional` / 11 `remake`**;
 - **56 canonical runtime manifests**;
 - each runtime kit contains deterministic `thumb.webp` (192), `gallery.webp` (512) and `hero.webp` (1024);
 - **0 current curated creatures are missing runtime artwork**;
-- the application displays canonical artwork for the 40 `keep` records and a shared neutral raster silhouette for each of the 16 `remake` records;
+- the application displays canonical artwork for the 45 `keep` records and a shared neutral raster silhouette for each of the 11 `remake` records;
 - Caribbean reef squid moved to `remake` on 2026-09-24 after the owner flagged its vector-like deployed image; its existing WebP source and runtime variants remain immutable history while the UI shows the squid silhouette;
 - #55 replaced the former #33 vector/procedural masters with realistic raster revisions, but the later owner review established a remake queue; the current catalog records subsequent approved replacements.
 
@@ -169,7 +169,7 @@ Lane A's earlier branch `art/issue-62-distinctive-form-remakes` separately prese
 
 ## #62 recovered source candidates — 2026-10-01
 
-The reconciliation branch preserves the exact five historical Lane A v3 blobs for loggerhead sea turtle, Caribbean reef octopus, spotted moray, black grouper and splendid toadfish, one artwork commit per species. They are **1254×1254 historical inputs**, were explicitly approved by the owner on 2026-10-23, and were subsequently normalized to five distinct new 1024×1024 immutable v4 revisions on PR #82. The historical v3 files remain unchanged. The five accepted v4 revisions are **not yet catalog-selected or runtime-promoted**.
+The reconciliation branch preserves the exact five historical Lane A v3 blobs for loggerhead sea turtle, Caribbean reef octopus, spotted moray, black grouper and splendid toadfish, one artwork commit per species. They are **1254×1254 historical inputs**, were explicitly approved by the owner on 2026-10-23, and were subsequently normalized to five distinct new 1024×1024 immutable v4 revisions on PR #82. The historical v3 files remain unchanged. The five accepted v4 revisions were catalog-selected and runtime-promoted on 2026-12-31.
 
 The older lane branch also contains non-decodable `candidate-v3.webp` blobs for spotted eagle ray and Caribbean cushion sea star. Those two commits are retained on the historical branch and excluded from reconciliation; the newer owner-approved, valid 1024×1024 v3 files already on `main` remain authoritative. No source history is overwritten or regenerated.
 
@@ -185,13 +185,13 @@ All five recovered historical v3 visuals were reviewed individually by the owner
 | black grouper | `abef280addc8fae6908f90562dbcba1091e5b4066a682095bd9732402f07054c` | `05b8fdd5293df25cd205c61aa909e8bad01037b25ef77009812832734b9ed35b` | 927,562 |
 | splendid toadfish | `7717962edb180b0933a53a90549351fcdcd9dea5277191cf4797f63b2256fb04` | `4fe4727456e7e877a6551892ff8753fe231bd5e632ba4724a742411add05dc59` | 1,329,678 |
 
-Publication evidence: [PR #82](https://github.com/BenWassa/poseidon/pull/82) and its [successful conversion run](https://github.com/BenWassa/poseidon/actions/runs/39966324832). Owner approval is recorded in the corresponding review conversation and #62. This is **source publication only**: later selection into `assets/source/creatures/catalog.json`, runtime promotion and full-library validation are separately owned by #60. Five additional `keep` verdicts must not be counted yet.
+Publication evidence: [PR #82](https://github.com/BenWassa/poseidon/pull/82) and its [successful conversion run](https://github.com/BenWassa/poseidon/actions/runs/39966324832). Owner approval is recorded in the corresponding review conversation and #62. That PR was **source publication only**. Selection into `assets/source/creatures/catalog.json` and runtime promotion followed separately on 2026-12-31 under #60.
 
 ## #60 guarded integration — 2026-10-01
 
-Nineteen recorded approved replacements were promoted, one species per commit: Lane B nine, Lane C six, and the four final owner-approved sources above. Exact source hashes and previous-candidate metadata are recorded in the catalog; selected source dimensions, opacity and runtime hashes were verified. The current catalog is **40 keep / 0 provisional / 16 remake**.
+Nineteen recorded approved replacements were promoted, one species per commit: Lane B nine, Lane C six, and the four final owner-approved sources above. Exact source hashes and previous-candidate metadata are recorded in the catalog; selected source dimensions, opacity and runtime hashes were verified. The catalog stood at **40 keep / 0 provisional / 16 remake** at that checkpoint. The five Lane A v4 revisions were promoted the same way on 2026-12-31, which brings it to **45 keep / 0 provisional / 11 remake**.
 
-Remaining: five Lane A **accepted v4 source revisions** need centralized catalog/runtime integration, three Lane C approved originals need recovery and eight Lane D approved originals need recovery. No missing approved image was regenerated or replaced by rejected review art. #60 remains incomplete; the selected catalog count stays **40 keep / 16 remake** until the integration gate.
+Remaining: three Lane C approved originals need recovery and eight Lane D approved originals need recovery. No missing approved image was regenerated or replaced by rejected review art. #60 remains incomplete.
 
 ## #34 sequencing — transparency follows current approval
 
@@ -288,6 +288,6 @@ assets/creatures/<stable-id>/                   # canonical runtime only
 
 ## Work sequence
 
-1. **#60 — active:** resolve the remaining 16 `remake` candidates after the 19-species partial integration, promoting only accepted immutable revisions until the catalogue returns to 56 `keep`.
+1. **#60 — active:** resolve the remaining 11 `remake` candidates after the 24-species partial integration, promoting only accepted immutable revisions until the catalogue returns to 56 `keep`.
 2. **#34 — next where useful:** derive transparent raster specimen revisions only from currently approved realistic opaque masters; preserve originals and manually QA difficult alpha edges.
 3. Creature-count expansion can be considered separately after the current 56-creature visual family and any desired #34 extraction work are accepted.

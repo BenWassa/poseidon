@@ -8,29 +8,29 @@
     "variants": {
       "gallery": {
         "aspectRatio": 1.0,
-        "bytes": 54738,
+        "bytes": 56420,
         "height": 512,
         "mediaType": "image/webp",
         "path": "gallery.webp",
-        "sha256": "49447bff09232c43a5c15a8c9d62b1bbd3352a541f4807a6e29176e7e18c8aee",
+        "sha256": "9989a5603cb5cc5059321dd5096261c3e4a7c4e17c4f4c375285a3c579502e0e",
         "width": 512
       },
       "hero": {
         "aspectRatio": 1.0,
-        "bytes": 206964,
+        "bytes": 189242,
         "height": 1024,
         "mediaType": "image/webp",
         "path": "hero.webp",
-        "sha256": "14a6a9ddde6d320ac3b65965962ff6b3bde32ccde1571059315e53a88355fcc5",
+        "sha256": "7587ff07185f4e91a1892b8f5cae705174a113a69536ca98667d53fa6c154cfc",
         "width": 1024
       },
       "thumb": {
         "aspectRatio": 1.0,
-        "bytes": 7066,
+        "bytes": 9212,
         "height": 192,
         "mediaType": "image/webp",
         "path": "thumb.webp",
-        "sha256": "e16e97fd36850a771ebb28c3921934798e9b8f64ac4268a7621dae6a4ee3e4c5",
+        "sha256": "8ad4533919ee34da2e6d56c54fbad701b32bd4a5b95ed44a63a7789768fef91b",
         "width": 192
       }
     }
@@ -38,11 +38,11 @@
   "creatureId": "loggerhead-sea-turtle",
   "source": {
     "aspectRatio": 1.0,
-    "bytes": 418394,
+    "bytes": 1163682,
     "format": "webp",
     "height": 1024,
     "mode": "opaque-scene",
-    "sha256": "975854688903536a492069168297284b6d805e77b2ced3c33f590c86e0c07c74",
+    "sha256": "f04ae1da22307b224c4ee9539a434e6b60663689c260e87b2c888f8a9b8ef20e",
     "width": 1024
   },
   "version": 1

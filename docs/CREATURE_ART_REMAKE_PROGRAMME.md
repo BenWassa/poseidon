@@ -11,13 +11,13 @@ All generation/replacement work under this programme must follow `docs/CREATURE_
 
 The curated Mexican-Caribbean library contains 56 creatures.
 
-- 40 keep
+- 45 keep
 - 0 provisional
-- 16 remake
+- 11 remake
 - 56 mapped source entries
 - 56 canonical runtime manifests
 
-The 16 remaining remake decisions are visual/editorial decisions. Existing runtime files remain valid pipeline/history artifacts until a reviewed replacement is promoted, but the application deliberately renders the neutral fallback for these records rather than displaying rejected art.
+The 11 remaining remake decisions are visual/editorial decisions. Existing runtime files remain valid pipeline/history artifacts until a reviewed replacement is promoted, but the application deliberately renders the neutral fallback for these records rather than displaying rejected art.
 
 The original four #60 production lanes contain 34 species. Caribbean reef squid was reclassified from `keep` to `remake` on 2026-09-24 after owner review of its vector-like deployed image, bringing the original remake programme to 35 targets before the partial integration checkpoint below. It is a follow-up outside the original four-lane partition rather than a retroactive lane reassignment.
 
@@ -39,13 +39,13 @@ All nine Lane B candidates were subsequently selected as `keep` and promoted thr
 
 ## 2026-10-01 partial integration checkpoint
 
-Recorded owner-approved artwork was inspected at source and card scale and promoted one species at a time through `promote-source --force`. The catalog now selects 40 keep / 16 remake; 56 runtime manifests remain valid.
+Recorded owner-approved artwork was inspected at source and card scale and promoted one species at a time through `promote-source --force`. At that checkpoint the catalog selected 40 keep / 16 remake; 56 runtime manifests remain valid.
 
 The 19 promoted replacements are Lane B's nine (including retained blue tang v3), Lane C's six valid v3 revisions, and spotted eagle ray v3, Caribbean cushion sea star v3, queen conch v3 and Caribbean reef squid v2. Per-entry provenance records approval/publication evidence, exact SHA-256 and previous-candidate metadata.
 
 Remaining work is explicit:
 
-- Lane A: loggerhead sea turtle, Caribbean reef octopus, spotted moray, black grouper and splendid toadfish were explicitly owner-approved on 2026-10-23; each exact historical 1254×1254 v3 was normalized to a new immutable 1024×1024 WebP v4 in PR #82. Source art is staged, but their catalog verdicts/runtime promotions remain pending centralized #60 integration.
+- Lane A: loggerhead sea turtle, Caribbean reef octopus, spotted moray, black grouper and splendid toadfish were explicitly owner-approved on 2026-10-23; each exact historical 1254×1254 v3 was normalized to a new immutable 1024×1024 WebP v4 in PR #82. Their catalog verdicts and runtime promotions followed on 2026-12-31; see the integration section below.
 - Lane C: blue chromis, sharpnose puffer and balloonfish require recovery of the exact approved replacements. Their published tiny blobs did not decode and are excluded from the current tree; rejected review-stage art is not a substitute.
 - Lane D: all eight final approved images are recorded in issue #65 but their exact bytes are unavailable locally or on the lane branch. Recover those files without regeneration.
 
@@ -57,9 +57,13 @@ The owner reviewed the **five actual recovered historical v3 images** separately
 
 A one-time, branch-scoped GitHub Actions job opened each exact opaque **1254×1254 WebP** source, resized it to **1024×1024** with Pillow 12.3.0 (LANCZOS) and wrote a **lossless opaque WebP** new immutable `candidate-v4.webp` for each species. The job verified format, source/output dimensions, RGB opacity, and that every v3 source remained byte-identical. Each approved species was committed independently. The transient automation workflow was removed from the PR branch after its successful publication run.
 
-Exact source/output SHA-256 hashes, output byte sizes and PR traceability are recorded in `docs/CREATURE_ASSET_LIBRARY.md`. None of these revisions is catalog-selected or runtime-promoted yet: keep the catalogue at **40 keep / 16 remake** until the separate centralized #60 integration passes biological/collection/runtime checks.
+Exact source/output SHA-256 hashes, output byte sizes and PR traceability are recorded in `docs/CREATURE_ASSET_LIBRARY.md`. That source PR changed no catalog verdict or runtime file; promotion is recorded separately below.
 
-The remaining **source-recovery/production** blockers are now the **three Lane C** and **eight Lane D** species. In addition, the five accepted Lane A v4 files still require centralized catalog and runtime promotion. All existing v3 sources and earlier historical revisions remain immutable.
+The remaining **source-recovery/production** blockers are now the **three Lane C** and **eight Lane D** species. All existing v3 sources and earlier historical revisions remain immutable.
+
+## 2026-12-31 Lane A integration
+
+The five owner-approved v4 sources were selected as `keep` and promoted one species per commit through `promote-source --force`. Before promotion, each v4 was re-derived from its v3 with the recorded method and compared pixel for pixel: all five are identical, so the promoted visual is the approved one. The catalog now selects **45 keep / 11 remake**. Lane A has no work left. The remaining eleven are Lane C's three and Lane D's eight, which wait on their exact approved files.
 
 ## Target visual family
 
