@@ -8,29 +8,29 @@
     "variants": {
       "gallery": {
         "aspectRatio": 1.0,
-        "bytes": 57880,
+        "bytes": 60294,
         "height": 512,
         "mediaType": "image/webp",
         "path": "gallery.webp",
-        "sha256": "d0ab049fbd63dc40e04ed0be0624d661e39be10916a635e4496f7df1ba386bcd",
+        "sha256": "797011cc867596cc3873b94c28341c837234eb8e28157b27bee927a98e5c2a80",
         "width": 512
       },
       "hero": {
         "aspectRatio": 1.0,
-        "bytes": 252284,
+        "bytes": 185544,
         "height": 1024,
         "mediaType": "image/webp",
         "path": "hero.webp",
-        "sha256": "0d21a4871058adc5375cb3f02e1c5175d93740d7313feb06ebd45b4658a49a69",
+        "sha256": "c44b970eb2bbd1d70c62ae99a5f1459f7ca7c1cde0e57046d4e9dddc48725dc4",
         "width": 1024
       },
       "thumb": {
         "aspectRatio": 1.0,
-        "bytes": 9078,
+        "bytes": 10956,
         "height": 192,
         "mediaType": "image/webp",
         "path": "thumb.webp",
-        "sha256": "66145fed4783ab1017f29ba00b2a3558a47f8963ac4458460d842b61e8b7b826",
+        "sha256": "eb33b9bbd2025e672b20185f7f5e6605ee8bccf83afd80e8771a85e530ea9844",
         "width": 192
       }
     }
@@ -38,11 +38,11 @@
   "creatureId": "spotted-moray",
   "source": {
     "aspectRatio": 1.0,
-    "bytes": 370440,
+    "bytes": 1123468,
     "format": "webp",
     "height": 1024,
     "mode": "opaque-scene",
-    "sha256": "15ad0bb5ddcb5b086f4dff32c04c184d9d0fcf581c0e204c0b3b0b380dcde185",
+    "sha256": "eb933447e6cafe8df84f7c10a01d68569eb26f7fb98f3c021a4d8303f706be27",
     "width": 1024
   },
   "version": 1

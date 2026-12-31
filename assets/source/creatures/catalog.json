@@ -6,9 +6,9 @@
   "binaryImportStatus": "complete",
   "summary": {
     "total": 56,
-    "keep": 42,
+    "keep": 43,
     "provisional": 0,
-    "remake": 14
+    "remake": 13
   },
   "provenance": {
     "generator": "ChatGPT image generation",
@@ -990,27 +990,47 @@
       "id": "spotted-moray",
       "creatureId": "spotted-moray",
       "name": "Spotted moray",
-      "scientificName": "Gymnothorax moringa",
-      "path": "assets/source/creatures/spotted-moray/candidate-v2.webp",
+      "path": "assets/source/creatures/spotted-moray/candidate-v4.webp",
       "score": 9.1,
-      "status": "remake",
+      "status": "keep",
       "identity": "high",
       "ingestMode": "opaque-scene",
-      "qaNote": "Issue #55 realistic replacement: licensed underwater photograph of Gymnothorax moringa emerging from Caribbean coral. The pale ground and dense small dark spotting remain naturally visible on the eel-like head/body, avoiding green-moray coloration and replacing the vector treatment with realistic reef texture and depth.",
-      "bytes": 370440,
-      "sha256": "15ad0bb5ddcb5b086f4dff32c04c184d9d0fcf581c0e204c0b3b0b380dcde185",
-      "provenance": {
-        "sourcePage": "https://commons.wikimedia.org/wiki/File:Gymnothorax_moringa.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gymnothorax_moringa.jpg",
-        "author": "LASZLO ILYES",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "transformation": "square crop, resize to 1024x1024, WebP encode; no generative anatomy edits",
-        "styleFamily": "poseidon-sunlit-square-v1"
+      "qaNote": "Issue #60 integration: owner-approved candidate v4, a 1024x1024 lossless normalization of the approved v3 (LANCZOS re-derivation from v3 compared pixel for pixel: identical). Visually checked for a pale ground with dense small dark spots at source and card scale. Approval/publication evidence: https://github.com/BenWassa/poseidon/pull/82. Historical numeric editorial score is retained; no new numeric score was assigned.",
+      "bytes": 1123468,
+      "sha256": "eb933447e6cafe8df84f7c10a01d68569eb26f7fb98f3c021a4d8303f706be27",
+      "scientificName": "Gymnothorax moringa",
+      "previousCandidateMetadata": {
+        "path": "assets/source/creatures/spotted-moray/candidate-v2.webp",
+        "score": 9.1,
+        "status": "remake",
+        "identity": "high",
+        "ingestMode": "opaque-scene",
+        "qaNote": "Issue #55 realistic replacement: licensed underwater photograph of Gymnothorax moringa emerging from Caribbean coral. The pale ground and dense small dark spotting remain naturally visible on the eel-like head/body, avoiding green-moray coloration and replacing the vector treatment with realistic reef texture and depth.",
+        "generator": "licensed underwater photograph",
+        "generatedOn": "2026-09-17",
+        "generationBatch": "issue-55-realistic-one-by-one",
+        "bytes": 370440,
+        "sha256": "15ad0bb5ddcb5b086f4dff32c04c184d9d0fcf581c0e204c0b3b0b380dcde185",
+        "provenance": {
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Gymnothorax_moringa.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gymnothorax_moringa.jpg",
+          "author": "LASZLO ILYES",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "transformation": "square crop, resize to 1024x1024, WebP encode; no generative anatomy edits",
+          "styleFamily": "poseidon-sunlit-square-v1"
+        }
       },
-      "generatedOn": "2026-09-17",
-      "generationBatch": "issue-55-realistic-one-by-one",
-      "generator": "licensed underwater photograph"
+      "generator": "Owner-published AI-generated artwork",
+      "generationBatch": "issue-60-lane-a-integration",
+      "publishedOn": "2026-10-23",
+      "provenance": {
+        "sourceRevision": "assets/source/creatures/spotted-moray/candidate-v4.webp",
+        "approvalEvidence": "https://github.com/BenWassa/poseidon/pull/82",
+        "integrationOn": "2026-12-31",
+        "transformation": "Exact immutable opaque 1024x1024 WebP input; deterministic canonical pipeline only.",
+        "rightsNote": "Owner-published generated source. Superseded photograph attribution is retained only in previousCandidateMetadata."
+      }
     },
     {
       "id": "yellowtail-damselfish",
