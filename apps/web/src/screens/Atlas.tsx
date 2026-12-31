@@ -70,7 +70,7 @@ export function Atlas() {
                 </div>
               </div>
               <div className="mt-5 px-8">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-black tracking-[0.14em] text-abyss/55 uppercase">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-black tracking-[0.14em] text-abyss/70 uppercase">
                   <span className="inline-flex items-center gap-2">
                     <span
                       className="h-2 w-2 rounded-full bg-abyss"
@@ -86,13 +86,13 @@ export function Atlas() {
                     Sourced site
                   </span>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed font-medium text-abyss/50">
+                <p className="mt-3 text-xs leading-relaxed font-medium text-abyss/70">
                   {pluralize(mapModel.sites.length, 'site')} with published
                   positions. Approximate reef and site anchors are labelled as
                   such; no drop point or mooring is implied.
                 </p>
                 {mapModel.unmappedHistoryDiveCount > 0 ? (
-                  <p className="mt-1.5 text-xs leading-relaxed font-medium text-abyss/40">
+                  <p className="mt-1.5 text-xs leading-relaxed font-medium text-abyss/70">
                     {pluralize(
                       mapModel.unmappedHistoryDiveCount,
                       'logged dive',
@@ -128,12 +128,12 @@ export function Atlas() {
                             {place.label}
                           </span>
                           {place.countryCode ? (
-                            <span className="shrink-0 rounded bg-abyss/5 px-2 py-0.5 text-[10px] font-black tracking-widest text-abyss/60 uppercase">
+                            <span className="shrink-0 rounded bg-abyss/5 px-2 py-0.5 text-[10px] font-black tracking-widest text-abyss/70 uppercase">
                               {place.countryCode}
                             </span>
                           ) : null}
                         </div>
-                        <div className="mt-1 flex flex-wrap gap-x-2.5 text-[13px] font-bold text-abyss/50">
+                        <div className="mt-1 flex flex-wrap gap-x-2.5 text-[13px] font-bold text-abyss/70">
                           <span>{pluralize(place.diveCount, 'dive')}</span>
                           <span>·</span>
                           <span>{pluralize(place.siteCount, 'site')}</span>
@@ -160,7 +160,7 @@ export function Atlas() {
             </ul>
           </section>
 
-          <p className="px-8 pb-8 text-center text-xs leading-relaxed font-medium text-abyss/45">
+          <p className="px-8 pb-8 text-center text-xs leading-relaxed font-medium text-abyss/70">
             Poseidon does not plot dive sites it cannot source. Sites without
             trustworthy coordinates remain fully usable in logging and history.
           </p>

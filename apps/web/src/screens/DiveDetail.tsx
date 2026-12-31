@@ -208,7 +208,7 @@ export function DiveDetail() {
         </h2>
         {sightings.length === 0 ? (
           <Card className="p-6 text-center">
-            <p className="text-sm font-medium text-abyss/60">
+            <p className="text-sm font-medium text-abyss/70">
               No creatures were logged on this dive. That is a complete record
               too.
             </p>

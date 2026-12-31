@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ArrowRight, Check, X } from 'lucide-react';
 import {
   CoralAction,
@@ -29,6 +30,20 @@ function StepDots({ step }: { step: number }) {
 
 export function LogDive({ mode }: { mode: LogDiveMode }) {
   const flow = useLogDiveController(mode);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+  const shownStep = useRef(flow.step);
+
+  // The steps share one scroll container. Without this, leaving a long gallery
+  // opens the next step part-way down, and a screen reader stays on a button
+  // that no longer describes what is on screen.
+  useEffect(() => {
+    if (shownStep.current === flow.step) return;
+    shownStep.current = flow.step;
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [flow.step]);
+
   const steps = [
     <WhereStep flow={flow} />,
     <BasicsStep flow={flow} />,
@@ -80,15 +95,20 @@ export function LogDive({ mode }: { mode: LogDiveMode }) {
         </div>
         <div className="w-11" />
       </header>
-      <div className="rail flex-1 overflow-y-auto px-5 pt-6 pb-40">
-        <h1 className="text-[1.75rem] leading-tight font-black text-abyss">
-          {mode === 'edit' ? 'Edit this dive' : LOG_DIVE_STEPS[flow.step]}
-        </h1>
-        {mode === 'edit' ? (
-          <p className="mt-1 text-sm font-semibold text-abyss">
-            {LOG_DIVE_STEPS[flow.step]}
-          </p>
-        ) : null}
+      <div
+        ref={scrollRef}
+        className="rail flex-1 overflow-y-auto px-5 pt-6 pb-40"
+      >
+        <div ref={headingRef} tabIndex={-1} className="outline-none">
+          <h1 className="text-[1.75rem] leading-tight font-black text-abyss">
+            {mode === 'edit' ? 'Edit this dive' : LOG_DIVE_STEPS[flow.step]}
+          </h1>
+          {mode === 'edit' ? (
+            <p className="mt-1 text-sm font-semibold text-abyss">
+              {LOG_DIVE_STEPS[flow.step]}
+            </p>
+          ) : null}
+        </div>
         <div key={flow.step} className="animate-step-in">
           {steps[flow.step]}
         </div>

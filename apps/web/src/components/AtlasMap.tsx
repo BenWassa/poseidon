@@ -235,14 +235,14 @@ export function AtlasMap({ sites }: { sites: AtlasSiteMarker[] }) {
       />
 
       {status === 'loading' ? (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-aqua-soft/70 text-sm font-bold text-abyss/65">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-aqua-soft/70 text-sm font-bold text-abyss/70">
           Loading map…
         </div>
       ) : null}
 
       {status === 'unavailable' ? (
         <div className="absolute inset-0 flex items-center justify-center bg-aqua-soft px-8 text-center">
-          <p className="max-w-xs text-sm leading-relaxed font-semibold text-abyss/65">
+          <p className="max-w-xs text-sm leading-relaxed font-semibold text-abyss/70">
             The basemap needs a connection. Your dive history and place pages
             remain available offline.
           </p>

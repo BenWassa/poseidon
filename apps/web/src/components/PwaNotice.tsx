@@ -51,7 +51,7 @@ export function PwaNotice() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-black text-abyss">{title}</p>
-          <p className="mt-0.5 text-sm font-medium text-abyss/60">{message}</p>
+          <p className="mt-0.5 text-sm font-medium text-abyss/70">{message}</p>
 
           {updateAvailable ? (
             <div className="mt-3 flex gap-2">
@@ -103,7 +103,7 @@ export function PwaNotice() {
             type="button"
             onClick={dismissOfflineReady}
             aria-label="Dismiss offline-ready message"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-abyss/50"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-abyss/70"
           >
             <X size={19} aria-hidden="true" />
           </button>

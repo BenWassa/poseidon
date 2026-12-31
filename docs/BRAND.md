@@ -39,7 +39,7 @@ Important WCAG contrast relationships for the exact anchors:
 | white on Coral | 2.78:1 | **do not use for normal text** |
 | white on Tuscan Sun | 1.69:1 | **do not use for text** |
 
-Cerulean text is safe on pure white but is slightly below 4.5:1 on the pale brand canvases, so small labels on Mint Cream or Floral White use Jet Black (often with opacity for hierarchy). Ocean Mist is an accent/fill, not small secondary copy. Selection/focus also needs shape, ring, iconography or state attributes; colour alone is never enough.
+Cerulean text is safe on pure white but is slightly below 4.5:1 on the pale brand canvases, so small labels on Mint Cream or Floral White use Jet Black (often with opacity for hierarchy, never below 70% for copy: 5.1:1 on the palest tint). Fainter values are for decorative icons only. Ocean Mist is an accent/fill, not small secondary copy. Selection/focus also needs shape, ring, iconography or state attributes; colour alone is never enough.
 
 ## Surfaces and composition
 

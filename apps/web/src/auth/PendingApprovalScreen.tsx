@@ -41,7 +41,7 @@ export function PendingApprovalScreen() {
         <h1 className="mt-2 text-3xl font-black text-abyss">
           Waiting for approval
         </h1>
-        <p className="mt-3 text-sm leading-relaxed font-medium text-abyss/60">
+        <p className="mt-3 text-sm leading-relaxed font-medium text-abyss/70">
           Signed in as{' '}
           <span className="font-bold text-abyss">{user?.email}</span>. This
           account isn't approved yet.
@@ -78,7 +78,7 @@ export function PendingApprovalScreen() {
         {(sendError ?? error) ? (
           <p
             role="alert"
-            className="mt-2 text-center text-sm font-bold text-coral"
+            className="mt-2 text-center text-sm font-bold text-danger"
           >
             {sendError ?? error?.message}
           </p>

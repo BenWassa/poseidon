@@ -35,6 +35,19 @@ function contrast(a: string, b: string): number {
   return (bright! + 0.05) / (dark! + 0.05);
 }
 
+/** The colour a translucent `text-<token>/<percent>` paints over a surface. */
+function over(foreground: string, percent: number, background: string): string {
+  const channel = (hex: string, start: number) =>
+    Number.parseInt(hex.slice(start, start + 2), 16);
+  return [1, 3, 5].reduce((hex, start) => {
+    const mixed =
+      (channel(foreground, start) * percent +
+        channel(background, start) * (100 - percent)) /
+      100;
+    return hex + Math.round(mixed).toString(16).padStart(2, '0');
+  }, '#');
+}
+
 function sourceText(directory: string): string {
   return readdirSync(directory, { withFileTypes: true })
     .flatMap((entry) => {
@@ -83,6 +96,33 @@ describe('Sunlit Reef brand contract', () => {
     expect(contrast('#176B55', '#E7F5EF')).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('keeps quieter copy readable, not just primary copy', () => {
+    const quietest = 70;
+    for (const surface of ['#FFFFFF', BRAND.canvas, BRAND.shell, '#E5F5F3']) {
+      expect(
+        contrast(over(BRAND.abyss, quietest, surface), surface),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+
+    const tooFaint = sourceText(join(webRoot, 'src/screens'))
+      .concat(
+        sourceText(join(webRoot, 'src/components')),
+        sourceText(join(webRoot, 'src/features')),
+        sourceText(join(webRoot, 'src/auth')),
+      )
+      .split(/["'`]/)
+      // A class list that also sets type is copy; one that does not is an icon.
+      .filter((classes) =>
+        /\b(?:font-|text-(?:xs|sm|base|lg|xl|\[))/.test(classes),
+      )
+      .filter((classes) =>
+        [...classes.matchAll(/(?<![\w:-])text-abyss\/(\d+)/g)].some(
+          ([, percent]) => Number(percent) < quietest,
+        ),
+      );
+    expect(tooFaint).toEqual([]);
+  });
+
   it('does not reintroduce retired palette tokens or unsafe white-on-brand fills', () => {
     const source = sourceText(join(webRoot, 'src'));
     for (const retired of [
@@ -109,6 +149,8 @@ describe('Sunlit Reef brand contract', () => {
       expect(hasUnsafePairing).toBe(false);
     }
     expect(source).not.toContain('text-lagoon');
+    // 2.8:1 on white, and Coral must not mean danger. Errors use text-danger.
+    expect(source).not.toContain('text-coral');
   });
 
   it('keeps obsolete expressive hex values out of live brand/UI code', () => {

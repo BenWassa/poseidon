@@ -103,7 +103,7 @@ export function Journal() {
                 className={`min-h-11 flex-1 rounded-full px-4 text-sm font-bold transition-colors ${
                   grouping === option
                     ? 'bg-surface text-abyss shadow-card'
-                    : 'text-abyss/55'
+                    : 'text-abyss/70'
                 }`}
               >
                 {option === 'date' ? 'Date' : 'Location'}
@@ -175,16 +175,16 @@ export function Journal() {
                             </div>
                           )}
                           <div className="flex min-w-0 flex-1 flex-col py-0.5">
-                            <p className="text-[11px] font-bold tracking-[0.14em] text-abyss/50 uppercase">
+                            <p className="text-[11px] font-bold tracking-[0.14em] text-abyss/70 uppercase">
                               {formatDate(dive.date)}
                             </p>
                             <h3 className="mt-1 truncate text-xl leading-tight font-black text-abyss">
                               {dive.siteName}
                             </h3>
-                            <p className="truncate text-sm font-medium text-abyss/60">
+                            <p className="truncate text-sm font-medium text-abyss/70">
                               {dive.areaName}
                             </p>
-                            <div className="mt-auto flex items-center gap-3 pt-3 text-[13px] font-bold text-abyss/50">
+                            <div className="mt-auto flex items-center gap-3 pt-3 text-[13px] font-bold text-abyss/70">
                               <span className="flex items-center gap-1.5">
                                 <ArrowDownToLine size={14} aria-hidden="true" />
                                 {formatDepth(dive.maxDepth)}
@@ -218,7 +218,7 @@ export function Journal() {
 
                               {dive.sightings.length > 0 ? (
                                 <div className="flex items-center gap-2.5">
-                                  <span className="text-xs font-semibold text-abyss/55">
+                                  <span className="text-xs font-semibold text-abyss/70">
                                     Met
                                   </span>
                                   <div
@@ -234,7 +234,7 @@ export function Journal() {
                                       />
                                     ))}
                                   </div>
-                                  <span className="text-xs font-semibold text-abyss/55">
+                                  <span className="text-xs font-semibold text-abyss/70">
                                     {pluralize(
                                       dive.sightings.length,
                                       'creature',
@@ -242,7 +242,7 @@ export function Journal() {
                                   </span>
                                 </div>
                               ) : (
-                                <span className="text-xs font-semibold text-abyss/40">
+                                <span className="text-xs font-semibold text-abyss/70">
                                   No creatures logged
                                 </span>
                               )}

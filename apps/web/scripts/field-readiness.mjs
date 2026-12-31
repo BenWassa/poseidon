@@ -90,7 +90,26 @@ async function logDive(page) {
     .getByRole('button', { name: /Spotted eagle ray/ })
     .first()
     .click();
+  const stepScroll = (top) =>
+    page.evaluate((next) => {
+      const rail = document
+        .querySelector('main h1')
+        ?.closest('.overflow-y-auto');
+      if (!rail) return -1;
+      if (next !== null) rail.scrollTop = next;
+      return rail.scrollTop;
+    }, top);
+  assert.ok(
+    (await stepScroll(100_000)) > 0,
+    'the creature gallery should be long enough to scroll',
+  );
   await page.getByRole('button', { name: /Continue/ }).click();
+  await page.getByRole('heading', { name: 'Memory' }).waitFor();
+  assert.equal(
+    await stepScroll(null),
+    0,
+    'a new logging step should open at its heading',
+  );
   await page
     .getByRole('button', {
       name: 'Make Spotted eagle ray the highlight of this dive',

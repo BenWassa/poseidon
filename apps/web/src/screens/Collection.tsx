@@ -118,7 +118,7 @@ export function Collection() {
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  className="tap-lift absolute right-1 flex h-11 w-11 items-center justify-center rounded-full text-abyss/65 active:bg-abyss/5"
+                  className="tap-lift absolute right-1 flex h-11 w-11 items-center justify-center rounded-full text-abyss/70 active:bg-abyss/5"
                 >
                   <X size={18} aria-hidden="true" />
                 </button>
@@ -142,11 +142,11 @@ export function Collection() {
                   className={`tap-lift flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-bold transition-colors ${
                     active
                       ? 'border-marine/35 bg-marine/10 text-abyss'
-                      : 'border-border bg-surface text-abyss/65 hover:border-marine/25'
+                      : 'border-border bg-surface text-abyss/70 hover:border-marine/25'
                   }`}
                 >
                   {option.label}
-                  <span className="ml-1.5 text-xs font-semibold opacity-60">
+                  <span className="ml-1.5 text-xs font-semibold">
                     {discoveryCounts[option.value]}
                   </span>
                 </button>
@@ -165,13 +165,13 @@ export function Collection() {
               className={`tap-lift relative flex min-h-11 items-center pb-1 ${
                 category === ALL_COLLECTION_CATEGORIES
                   ? 'opacity-100'
-                  : 'opacity-55 hover:opacity-80'
+                  : 'opacity-70 hover:opacity-85'
               }`}
               aria-pressed={category === ALL_COLLECTION_CATEGORIES}
             >
               <span className="text-[12px] font-black tracking-[0.12em] text-abyss uppercase">
                 All{' '}
-                <span className="ml-0.5 font-semibold opacity-60">
+                <span className="ml-0.5 font-semibold">
                   {discoveryEntries.length}
                 </span>
               </span>
@@ -187,15 +187,13 @@ export function Collection() {
                 className={`tap-lift relative flex min-h-11 items-center pb-1 ${
                   category === key
                     ? 'opacity-100'
-                    : 'opacity-55 hover:opacity-80'
+                    : 'opacity-70 hover:opacity-85'
                 }`}
                 aria-pressed={category === key}
               >
                 <span className="text-[12px] font-black tracking-[0.12em] text-abyss uppercase">
                   {formatCategory(key === 'unlisted' ? undefined : key)}{' '}
-                  <span className="ml-0.5 font-semibold opacity-60">
-                    {count}
-                  </span>
+                  <span className="ml-0.5 font-semibold">{count}</span>
                 </span>
                 {category === key ? (
                   <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-marine" />
