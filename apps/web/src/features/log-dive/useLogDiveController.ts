@@ -4,7 +4,9 @@ import type { Creature, SightingQuantity } from '@poseidon/domain';
 import { useCreatures, useDive, useDives } from '../../data/hooks';
 import { useMutation, usePoseidon } from '../../data/provider';
 import { usePreferences } from '../../lib/preferences';
+import { todayIso } from '../../lib/format';
 import {
+  resolveArea,
   sameDayContext,
   suggestAreas,
   suggestSites,
@@ -12,8 +14,10 @@ import {
 import {
   diveDraftFromDive,
   diveDraftToInput,
+  diveDraftToUpdate,
   emptyDiveDraft,
   isDiveStepValid,
+  isDraftUntouched,
   type DiveDraft,
   type LogDiveMode,
   type Selection,
@@ -24,6 +28,8 @@ const CREATE_DRAFT_KEY = 'poseidon.log-dive.draft.v1';
 interface SavedCreateDraft {
   draft: DiveDraft;
   step: number;
+  /** The day this was saved, which tells a prefilled date from a chosen one. */
+  savedOn?: string;
 }
 
 function readCreateDraft(depthUnit: DiveDraft['depthUnit']): SavedCreateDraft {
@@ -38,6 +44,12 @@ function readCreateDraft(depthUnit: DiveDraft['depthUnit']): SavedCreateDraft {
     ) {
       return { draft: emptyDiveDraft(depthUnit), step: 0 };
     }
+    // Opening and closing the form leaves a draft holding only that day's date.
+    // Reopened later, it must not quietly log the next dive on the wrong day.
+    const dateWasPrefilled =
+      saved.savedOn === undefined || saved.draft.date === saved.savedOn;
+    if (isDraftUntouched(saved.draft) && dateWasPrefilled)
+      return { draft: emptyDiveDraft(depthUnit), step: 0 };
     return {
       draft: saved.draft,
       step: Math.max(0, Math.min(3, Number(saved.step) || 0)),
@@ -85,7 +97,11 @@ export function useLogDiveController(mode: LogDiveMode) {
     try {
       window.localStorage.setItem(
         CREATE_DRAFT_KEY,
-        JSON.stringify({ draft, step } satisfies SavedCreateDraft),
+        JSON.stringify({
+          draft,
+          step,
+          savedOn: todayIso(),
+        } satisfies SavedCreateDraft),
       );
       setDraftSavedLocally(true);
     } catch {
@@ -97,6 +113,11 @@ export function useLogDiveController(mode: LogDiveMode) {
     (changes: Partial<DiveDraft>) =>
       setDraft((current) => ({ ...current, ...changes })),
     [],
+  );
+  const setAreaName = useCallback(
+    (areaName: string) =>
+      patch({ areaName, ...resolveArea(dives ?? [], areaName) }),
+    [dives, patch],
   );
   const creatureIndex = useMemo(
     () =>
@@ -209,6 +230,7 @@ export function useLogDiveController(mode: LogDiveMode) {
             ? {
                 creatureId,
                 ...(item.quantity === quantity ? {} : { quantity }),
+                ...(item.note ? { note: item.note } : {}),
               }
             : item,
         ),
@@ -223,13 +245,16 @@ export function useLogDiveController(mode: LogDiveMode) {
     [navigate, mode, diveId],
   );
   const save = useCallback(async () => {
-    const input = diveDraftToInput(draft);
     if (mode === 'edit' && diveId) {
-      const updated = await run((store) => store.updateDive(diveId, input));
+      const updated = await run((store) =>
+        store.updateDive(diveId, diveDraftToUpdate(draft)),
+      );
       if (updated) navigate(`/journal/${diveId}`, { replace: true });
       return;
     }
-    const created = await run((store) => store.createDive(input));
+    const created = await run((store) =>
+      store.createDive(diveDraftToInput(draft)),
+    );
     if (created) {
       try {
         window.localStorage.removeItem(CREATE_DRAFT_KEY);
@@ -266,6 +291,7 @@ export function useLogDiveController(mode: LogDiveMode) {
     hydrated,
     draft,
     patch,
+    setAreaName,
     step,
     setStep,
     query,

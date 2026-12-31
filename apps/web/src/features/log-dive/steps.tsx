@@ -67,9 +67,7 @@ export function WhereStep({ flow }: { flow: LogDiveController }) {
         <TextInput
           id="dive-area"
           value={draft.areaName}
-          onChange={(event) =>
-            patch({ areaName: event.target.value, regionId: undefined })
-          }
+          onChange={(event) => flow.setAreaName(event.target.value)}
           placeholder="Cozumel"
           autoComplete="off"
         />

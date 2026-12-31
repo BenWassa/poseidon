@@ -76,6 +76,29 @@ export function suggestAreas(dives: Dive[], query = ''): AreaSuggestion[] {
     );
 }
 
+/**
+ * The region and country behind a hand-typed area name, so typing `Cozumel`
+ * records the same place as tapping its chip. An unknown name resolves to
+ * nothing rather than keeping whatever was chosen before it.
+ */
+export function resolveArea(
+  dives: Dive[],
+  areaName: string,
+): Pick<AreaSuggestion, 'regionId' | 'countryCode'> {
+  const key = normalize(areaName);
+  const curated = curatedAreas.find((area) => normalize(area.name) === key);
+  if (curated)
+    return { regionId: curated.regionId, countryCode: curated.countryCode };
+
+  const visited = [...dives]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .find(
+      (dive) =>
+        normalize(dive.areaName) === key && (dive.regionId ?? dive.countryCode),
+    );
+  return { regionId: visited?.regionId, countryCode: visited?.countryCode };
+}
+
 export interface SiteSuggestion {
   siteName: string;
   areaName: string;

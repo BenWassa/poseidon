@@ -3,6 +3,7 @@ import type {
   DepthUnit,
   Dive,
   SightingQuantity,
+  UpdateDiveInput,
 } from '@poseidon/domain';
 import { todayIso } from '../../lib/format';
 
@@ -16,6 +17,8 @@ export type LogDiveMode = 'create' | 'edit';
 export interface Selection {
   creatureId: string;
   quantity?: SightingQuantity;
+  /** Not editable in the form, but it must survive an edit of the dive. */
+  note?: string;
 }
 export interface DiveDraft {
   date: string;
@@ -67,6 +70,7 @@ export function diveDraftFromDive(dive: Dive): DiveDraft {
     selections: dive.sightings.map((sighting) => ({
       creatureId: sighting.creatureId,
       ...(sighting.quantity ? { quantity: sighting.quantity } : {}),
+      ...(sighting.note ? { note: sighting.note } : {}),
     })),
     highlightCreatureId: dive.highlightCreatureId,
   };
@@ -91,11 +95,46 @@ export function diveDraftToInput(draft: DiveDraft): CreateDiveInput {
     sightings: draft.selections.map((selection) => ({
       creatureId: selection.creatureId,
       ...(selection.quantity ? { quantity: selection.quantity } : {}),
+      ...(selection.note ? { note: selection.note } : {}),
     })),
     ...(draft.highlightCreatureId
       ? { highlightCreatureId: draft.highlightCreatureId }
       : {}),
   };
+}
+
+/**
+ * The form is the whole record of these fields, so an edit has to name every
+ * one of them. Leaving a cleared field out would tell the store to keep the old
+ * value, and an emptied note or operator would come back after saving.
+ */
+export function diveDraftToUpdate(draft: DiveDraft): UpdateDiveInput {
+  const input = diveDraftToInput(draft);
+  return {
+    ...input,
+    countryCode: input.countryCode,
+    regionId: input.regionId,
+    operator: input.operator,
+    buddies: input.buddies,
+    note: input.note,
+    highlightCreatureId: input.highlightCreatureId,
+  };
+}
+
+/** True while the diver has entered nothing beyond the prefilled date and unit. */
+export function isDraftUntouched(draft: DiveDraft): boolean {
+  return (
+    draft.selections.length === 0 &&
+    [
+      draft.areaName,
+      draft.siteName,
+      draft.depth,
+      draft.duration,
+      draft.operator,
+      draft.buddies,
+      draft.note,
+    ].every((value) => !value.trim())
+  );
 }
 
 export function isDiveStepValid(draft: DiveDraft, step: number): boolean {

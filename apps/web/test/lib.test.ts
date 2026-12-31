@@ -18,6 +18,7 @@ import {
 } from '../src/lib/format';
 import {
   mostRecentDive,
+  resolveArea,
   sameDayContext,
   suggestAreas,
   suggestSites,
@@ -114,6 +115,26 @@ describe('place suggestions', () => {
       expect.arrayContaining(['Cozumel', 'Playa del Carmen']),
     );
     expect(areas.every((area) => !area.fromHistory)).toBe(true);
+  });
+
+  it('gives a typed area the same region as its chip, and an unknown one none', () => {
+    const cozumel = { regionId: 'mx-caribbean-cozumel', countryCode: 'MX' };
+    expect(resolveArea([], ' cozumel ')).toEqual(cozumel);
+    expect(resolveArea(history, 'Bonaire')).toEqual({
+      regionId: undefined,
+      countryCode: undefined,
+    });
+
+    const bonaire = dive({
+      id: 'd',
+      date: '2026-07-01',
+      siteName: 'Hilma Hooker',
+      areaName: 'Bonaire',
+      countryCode: 'BQ',
+    });
+    expect(resolveArea([...history, bonaire], 'bonaire').countryCode).toBe(
+      'BQ',
+    );
   });
 
   it('puts sites in the chosen area first, visited ones ahead of curated', () => {
