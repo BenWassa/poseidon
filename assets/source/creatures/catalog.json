@@ -6,9 +6,9 @@
   "binaryImportStatus": "complete",
   "summary": {
     "total": 56,
-    "keep": 44,
+    "keep": 45,
     "provisional": 0,
-    "remake": 12
+    "remake": 11
   },
   "provenance": {
     "generator": "ChatGPT image generation",
@@ -1486,27 +1486,47 @@
       "id": "splendid-toadfish",
       "creatureId": "splendid-toadfish",
       "name": "Splendid toadfish",
-      "path": "assets/source/creatures/splendid-toadfish/candidate-v2.webp",
+      "path": "assets/source/creatures/splendid-toadfish/candidate-v4.webp",
       "score": 9.4,
-      "status": "remake",
+      "status": "keep",
       "identity": "high",
       "ingestMode": "opaque-scene",
-      "qaNote": "Issue #55 realistic replacement: licensed Quintana Roo photograph explicitly identified as Sanopus splendidus. The striped dark head, pale facial lines and species-typical toadfish morphology remain clear at field-guide scale, with the regional photographic source replacing the former vector-derived master.",
-      "generator": "licensed underwater photograph",
-      "generatedOn": "2026-09-17",
-      "generationBatch": "issue-55-realistic-one-by-one",
-      "styleFamily": "poseidon-sunlit-square-v1",
-      "bytes": 293182,
-      "sha256": "0db025ffdfff375fc999e71b4c7e5421bac496d505d8458594a5b093511533fe",
+      "qaNote": "Issue #60 integration: owner-approved candidate v4, a 1024x1024 lossless normalization of the approved v3 (LANCZOS re-derivation from v3 compared pixel for pixel: identical). Visually checked for the pale-striped dark head, chin barbels and yellow-edged fins at source and card scale. Approval/publication evidence: https://github.com/BenWassa/poseidon/pull/82. Historical numeric editorial score is retained; no new numeric score was assigned.",
+      "bytes": 1329678,
+      "sha256": "4fe4727456e7e877a6551892ff8753fe231bd5e632ba4724a742411add05dc59",
       "scientificName": "Sanopus splendidus",
+      "previousCandidateMetadata": {
+        "path": "assets/source/creatures/splendid-toadfish/candidate-v2.webp",
+        "score": 9.4,
+        "status": "remake",
+        "identity": "high",
+        "ingestMode": "opaque-scene",
+        "qaNote": "Issue #55 realistic replacement: licensed Quintana Roo photograph explicitly identified as Sanopus splendidus. The striped dark head, pale facial lines and species-typical toadfish morphology remain clear at field-guide scale, with the regional photographic source replacing the former vector-derived master.",
+        "generator": "licensed underwater photograph",
+        "generatedOn": "2026-09-17",
+        "generationBatch": "issue-55-realistic-one-by-one",
+        "styleFamily": "poseidon-sunlit-square-v1",
+        "bytes": 293182,
+        "sha256": "0db025ffdfff375fc999e71b4c7e5421bac496d505d8458594a5b093511533fe",
+        "provenance": {
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Sanopus_splendidus-transformed.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sanopus_splendidus-transformed.jpg",
+          "author": "Pauline Walsh Jacobson",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "transformation": "square crop, resize to 1024x1024, WebP encode; no generative anatomy edits",
+          "styleFamily": "poseidon-sunlit-square-v1"
+        }
+      },
+      "generator": "Owner-published AI-generated artwork",
+      "generationBatch": "issue-60-lane-a-integration",
+      "publishedOn": "2026-10-23",
       "provenance": {
-        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sanopus_splendidus-transformed.jpg",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sanopus_splendidus-transformed.jpg",
-        "author": "Pauline Walsh Jacobson",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "transformation": "square crop, resize to 1024x1024, WebP encode; no generative anatomy edits",
-        "styleFamily": "poseidon-sunlit-square-v1"
+        "sourceRevision": "assets/source/creatures/splendid-toadfish/candidate-v4.webp",
+        "approvalEvidence": "https://github.com/BenWassa/poseidon/pull/82",
+        "integrationOn": "2026-12-31",
+        "transformation": "Exact immutable opaque 1024x1024 WebP input; deterministic canonical pipeline only.",
+        "rightsNote": "Owner-published generated source. Superseded photograph attribution is retained only in previousCandidateMetadata."
       }
     },
     {
