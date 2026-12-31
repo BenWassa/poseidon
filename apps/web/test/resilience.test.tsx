@@ -104,6 +104,23 @@ describe('creature artwork', () => {
     );
   });
 
+  it('shows the gallery file when the hero cannot load, then the silhouette', () => {
+    render(<CreatureImage creature={curated} variant="hero" priority />);
+    fireEvent.error(screen.getByTestId('creature-artwork'));
+
+    const fallback = screen.getByTestId('creature-artwork');
+    expect(fallback).toHaveAttribute(
+      'src',
+      '/assets/creatures/spotted-eagle-ray/gallery.webp',
+    );
+    // The page keeps the hero's geometry, so nothing moves.
+    expect(fallback).toHaveAttribute('width', '1024');
+
+    fireEvent.error(fallback);
+    expect(screen.queryByTestId('creature-artwork')).not.toBeInTheDocument();
+    expect(screen.getByTestId('creature-mark')).toBeInTheDocument();
+  });
+
   it('never suppresses a reviewed HD replacement because its ID used to be vector-derived', () => {
     const replacementArt: Creature = {
       ...unillustrated,
