@@ -6,7 +6,13 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { creatures } from '../src/data/content';
+import { todayIso } from '../src/lib/format';
 import { renderPoseidon } from './harness';
+
+function storedDives(): Record<string, unknown>[] {
+  const raw = window.localStorage.getItem('poseidon.personal') ?? '{}';
+  return (JSON.parse(raw) as { dives?: Record<string, unknown>[] }).dives ?? [];
+}
 
 async function logCozumelDive(user: ReturnType<typeof renderPoseidon>['user']) {
   // Step 1 — where and when.
@@ -214,6 +220,73 @@ describe('the representative dive-logging scenario', () => {
         name: `1 of ${creatures.length} seen`,
       }),
     ).toBeInTheDocument();
+  });
+
+  it('saves an emptied note and a changed area exactly as the edit form shows them', async () => {
+    const { user } = renderPoseidon('/log');
+    await logCozumelDive(user);
+    await screen.findByRole('heading', { name: 'Palancar Gardens' });
+    expect(storedDives()[0]).toMatchObject({
+      areaName: 'Cozumel',
+      countryCode: 'MX',
+      regionId: 'mx-caribbean-cozumel',
+    });
+
+    await user.click(screen.getByRole('link', { name: 'Edit this dive' }));
+    const area = await screen.findByLabelText('Area');
+    await user.clear(area);
+    await user.type(area, 'Bonaire');
+    await user.click(screen.getByRole('button', { name: /Continue/ }));
+    await user.click(
+      await screen.findByRole('button', { name: /Choose creatures/ }),
+    );
+    await user.click(await screen.findByRole('button', { name: /Continue/ }));
+    await user.clear(await screen.findByLabelText('Note'));
+    await user.click(screen.getByRole('button', { name: /Save changes/ }));
+
+    await screen.findByRole('link', { name: 'Edit this dive' });
+    expect(
+      screen.queryByText('An eagle ray came out of the blue.'),
+    ).not.toBeInTheDocument();
+    const [saved] = storedDives();
+    expect(saved).toMatchObject({ areaName: 'Bonaire' });
+    expect(saved).not.toHaveProperty('note');
+    // Keeping Mexico here would file a Bonaire dive under the Cozumel trip.
+    expect(saved).not.toHaveProperty('regionId');
+    expect(saved).not.toHaveProperty('countryCode');
+  });
+
+  it('starts an untouched draft on today rather than the day it was opened', async () => {
+    const untouched = {
+      date: '2026-01-02',
+      areaName: '',
+      siteName: '',
+      depth: '',
+      depthUnit: 'm',
+      duration: '',
+      operator: '',
+      buddies: '',
+      note: '',
+      selections: [],
+    };
+    const store = (draft: object, savedOn: string) =>
+      window.localStorage.setItem(
+        'poseidon.log-dive.draft.v1',
+        JSON.stringify({ draft, step: 0, savedOn }),
+      );
+
+    store(untouched, '2026-01-02');
+    const { reload } = renderPoseidon('/log');
+    expect(await screen.findByLabelText('Date')).toHaveValue(todayIso());
+
+    // A date the diver picked, or a draft with anything in it, is kept.
+    store(untouched, '2026-01-05');
+    reload('/log');
+    expect(await screen.findByLabelText('Date')).toHaveValue('2026-01-02');
+
+    store({ ...untouched, siteName: 'Paso del Cedral' }, '2026-01-02');
+    reload('/log');
+    expect(await screen.findByLabelText('Date')).toHaveValue('2026-01-02');
   });
 
   it('deletes a dive only behind a safeguard, and leaves history consistent', async () => {
