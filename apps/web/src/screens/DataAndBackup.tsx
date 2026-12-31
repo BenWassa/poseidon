@@ -154,7 +154,7 @@ export function DataAndBackup() {
               {auth?.user?.displayName || 'Your profile'}
             </p>
             {auth?.user?.email ? (
-              <p className="truncate text-sm text-abyss/60">
+              <p className="truncate text-sm text-abyss/70">
                 {auth.user.email}
               </p>
             ) : null}
@@ -197,7 +197,7 @@ export function DataAndBackup() {
               <p className="text-sm font-bold text-abyss">
                 Validated before anything changes
               </p>
-              <p className="mt-1 text-sm leading-relaxed font-medium text-abyss/65">
+              <p className="mt-1 text-sm leading-relaxed font-medium text-abyss/70">
                 Choose a Poseidon JSON export. The file, schema version and
                 every personal record are checked before restore actions become
                 available.
@@ -225,7 +225,7 @@ export function DataAndBackup() {
           {restoreError ? (
             <p
               role="alert"
-              className="mt-3 rounded-field bg-coral-soft px-4 py-3 text-sm leading-relaxed font-bold text-coral"
+              className="mt-3 rounded-field bg-danger-soft px-4 py-3 text-sm leading-relaxed font-bold text-danger"
             >
               Restore refused: {restoreError}
             </p>
@@ -251,7 +251,7 @@ export function DataAndBackup() {
                 )}
                 .
               </p>
-              <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/55">
+              <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/70">
                 Exported {new Date(restorePreview.exportedAt).toLocaleString()}{' '}
                 · export v{restorePreview.exportVersion} · data schema v
                 {restorePreview.schemaVersion}
@@ -262,7 +262,7 @@ export function DataAndBackup() {
                   <p className="text-sm font-black text-abyss">
                     Merge — keep current history
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/60">
+                  <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/70">
                     Adds {pluralize(restorePreview.mergeAddsDives, 'new dive')}{' '}
                     and{' '}
                     {pluralize(
@@ -273,7 +273,7 @@ export function DataAndBackup() {
                     skipped.
                   </p>
                   {restorePreview.mergeConflicts.length > 0 ? (
-                    <p className="mt-2 text-xs leading-relaxed font-bold text-coral">
+                    <p className="mt-2 text-xs leading-relaxed font-bold text-danger">
                       Merge unavailable: {restorePreview.mergeConflicts[0]}
                       {restorePreview.mergeConflicts.length > 1
                         ? ` (+${restorePreview.mergeConflicts.length - 1} more)`
@@ -293,11 +293,11 @@ export function DataAndBackup() {
                   </QuietAction>
                 </div>
 
-                <div className="rounded-field border border-coral/20 bg-coral-soft/35 p-4">
+                <div className="rounded-field border border-danger/20 bg-danger-soft/60 p-4">
                   <p className="text-sm font-black text-abyss">
                     Replace — use backup exactly
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/60">
+                  <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/70">
                     Replaces the complete local record.{' '}
                     {pluralize(
                       restorePreview.replaceWouldDiscardDives,
@@ -313,7 +313,7 @@ export function DataAndBackup() {
                   </p>
                   <QuietAction
                     type="button"
-                    className="mt-3 border-coral/25 text-coral"
+                    className="mt-3 border-danger/25 text-danger"
                     disabled={restorePending}
                     onClick={() => restore('replace')}
                   >
@@ -381,7 +381,7 @@ export function DataAndBackup() {
               {pluralize(contentMeta.sourceCount, 'source')}. Reviewed{' '}
               {contentMeta.lastReviewed}.
             </p>
-            <p className="mt-2 text-xs text-abyss/50">
+            <p className="mt-2 text-xs text-abyss/70">
               Curated content improves suggestions. It never limits what you can
               log.
             </p>
@@ -421,7 +421,7 @@ export function DataAndBackup() {
               <p className="text-sm font-bold text-abyss">
                 {buildInfo.display}
               </p>
-              <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/55">
+              <p className="mt-1 text-xs leading-relaxed font-medium text-abyss/70">
                 Useful if you ever need to report an issue.
               </p>
             </div>

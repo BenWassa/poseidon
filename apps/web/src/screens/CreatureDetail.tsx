@@ -39,7 +39,7 @@ function Fact({
   return (
     <Card className="flex flex-1 flex-col gap-1 p-4">
       <span className="text-marine">{icon}</span>
-      <span className="text-[10px] font-bold tracking-[0.12em] text-abyss/55 uppercase">
+      <span className="text-[10px] font-bold tracking-[0.12em] text-abyss/70 uppercase">
         {label}
       </span>
       <span className="text-sm leading-tight font-black text-abyss">
@@ -111,17 +111,17 @@ export function CreatureDetail() {
               {creature.commonName}
             </h1>
             {creature.scientificName ? (
-              <p className="mt-1 text-sm font-medium text-abyss/50 italic">
+              <p className="mt-1 text-sm font-medium text-abyss/70 italic">
                 {creature.scientificName}
               </p>
             ) : null}
             {creature.aliases?.length ? (
-              <p className="mt-2 text-xs font-medium text-abyss/55">
+              <p className="mt-2 text-xs font-medium text-abyss/70">
                 Also called {creature.aliases.join(', ')}
               </p>
             ) : null}
             {creature.artwork?.status !== 'curated' ? (
-              <p className="mt-3 rounded-2xl bg-canvas px-3 py-2 text-xs font-medium text-abyss/60">
+              <p className="mt-3 rounded-2xl bg-canvas px-3 py-2 text-xs font-medium text-abyss/70">
                 Artwork for this creature is still to come. The encounter is
                 recorded either way.
               </p>
@@ -188,7 +188,7 @@ export function CreatureDetail() {
                           <span className="block truncate text-base font-bold text-abyss">
                             {dive.siteName}
                           </span>
-                          <span className="block text-xs font-medium text-abyss/55">
+                          <span className="block text-xs font-medium text-abyss/70">
                             {formatDate(dive.date)} · {dive.areaName} ·{' '}
                             {formatDepth(dive.maxDepth)} ·{' '}
                             {formatDuration(dive.durationMinutes)}
@@ -210,7 +210,7 @@ export function CreatureDetail() {
       ) : (
         <div className="px-5 pt-6">
           <Card className="p-6 text-center">
-            <p className="text-sm font-medium text-abyss/60">
+            <p className="text-sm font-medium text-abyss/70">
               You have not logged this creature yet. It will gain a history the
               first time you do.
             </p>
@@ -224,7 +224,7 @@ export function CreatureDetail() {
           <Card className="p-4">
             {regionNames.length > 0 ? (
               <div>
-                <p className="text-[10px] font-bold tracking-[0.12em] text-abyss/45 uppercase">
+                <p className="text-[10px] font-bold tracking-[0.12em] text-abyss/70 uppercase">
                   Regional relevance
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -248,7 +248,7 @@ export function CreatureDetail() {
                     : ''
                 }
               >
-                <p className="text-[10px] font-bold tracking-[0.12em] text-abyss/45 uppercase">
+                <p className="text-[10px] font-bold tracking-[0.12em] text-abyss/70 uppercase">
                   Sources
                 </p>
                 <ul className="mt-2 space-y-2">
@@ -266,7 +266,7 @@ export function CreatureDetail() {
                               {entry.source}
                             </span>
                             {entry.note ? (
-                              <span className="mt-0.5 block text-xs font-medium text-abyss/50">
+                              <span className="mt-0.5 block text-xs font-medium text-abyss/70">
                                 {entry.note}
                               </span>
                             ) : null}
@@ -283,7 +283,7 @@ export function CreatureDetail() {
                             {entry.source}
                           </p>
                           {entry.note ? (
-                            <p className="mt-0.5 text-xs font-medium text-abyss/50">
+                            <p className="mt-0.5 text-xs font-medium text-abyss/70">
                               {entry.note}
                             </p>
                           ) : null}

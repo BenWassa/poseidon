@@ -161,7 +161,7 @@ export function Chip({
       className={`tap-lift min-h-11 rounded-full px-4 text-sm font-bold whitespace-nowrap ${
         selected
           ? 'bg-marine text-white'
-          : 'border border-border bg-surface text-abyss/65'
+          : 'border border-border bg-surface text-abyss/70'
       } ${className}`}
     />
   );

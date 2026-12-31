@@ -44,7 +44,7 @@ function FirstDiveInvitation() {
         <h2 className="mb-2 text-2xl font-black text-abyss">
           Your atlas starts here
         </h2>
-        <p className="mb-6 text-sm leading-relaxed font-medium text-abyss/60">
+        <p className="mb-6 text-sm leading-relaxed font-medium text-abyss/70">
           Log your first dive and Poseidon begins keeping the record: where you
           went, how long you stayed and every creature you met.
         </p>
@@ -84,13 +84,13 @@ export function Home() {
           Your underwater life
         </h1>
         {stats && stats.totalDives > 0 ? (
-          <p className="mt-3 max-w-[34ch] text-base leading-relaxed font-semibold text-abyss/65">
+          <p className="mt-3 max-w-[34ch] text-base leading-relaxed font-semibold text-abyss/70">
             A permanent record of {stats.totalDives} dives exploring{' '}
             {places?.length ?? 0} places, with {stats.distinctCreatures}{' '}
             creatures met along the way.
           </p>
         ) : (
-          <p className="mt-3 max-w-[34ch] text-base leading-relaxed font-semibold text-abyss/65">
+          <p className="mt-3 max-w-[34ch] text-base leading-relaxed font-semibold text-abyss/70">
             A beautifully kept record, waiting for its first entry.
           </p>
         )}
@@ -177,7 +177,7 @@ export function Home() {
                         <span className="block truncate text-[1.1rem] font-bold text-abyss">
                           {place.label}
                         </span>
-                        <span className="mt-0.5 block text-sm font-medium text-abyss/50">
+                        <span className="mt-0.5 block text-sm font-medium text-abyss/70">
                           {pluralize(place.diveCount, 'dive')} ·{' '}
                           {pluralize(place.siteCount, 'site')}
                         </span>

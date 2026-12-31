@@ -126,7 +126,7 @@ export function WhereStep({ flow }: { flow: LogDiveController }) {
                   <span className="block truncate text-sm font-bold text-abyss">
                     {site.siteName}
                   </span>
-                  <span className="block text-xs font-medium text-abyss/50">
+                  <span className="block text-xs font-medium text-abyss/70">
                     {site.areaName}
                     {site.fromHistory
                       ? ` · ${pluralize(site.diveCount, 'dive')} logged`
@@ -391,7 +391,7 @@ export function MemoryStep({ flow }: { flow: LogDiveController }) {
                         flow.draft.highlightCreatureId === creature.id
                       }
                       aria-label={`Make ${creature.commonName} the highlight of this dive`}
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${flow.draft.highlightCreatureId === creature.id ? 'bg-sun text-abyss' : 'bg-aqua-soft text-abyss/40'}`}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${flow.draft.highlightCreatureId === creature.id ? 'bg-sun text-abyss' : 'bg-aqua-soft text-abyss/70'}`}
                     >
                       <Star
                         size={19}

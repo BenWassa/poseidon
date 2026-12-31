@@ -291,6 +291,16 @@ describe('the phone shell', () => {
     window.localStorage.clear();
   });
 
+  it('moves focus to the heading when a logging step changes', async () => {
+    const { user } = renderPoseidon('/log');
+    await user.click(await screen.findByRole('button', { name: 'Cozumel' }));
+    await user.type(screen.getByLabelText('Dive site'), 'Shore entry');
+    await user.click(screen.getByRole('button', { name: /Continue/ }));
+
+    const heading = await screen.findByRole('heading', { name: 'Dive basics' });
+    await waitFor(() => expect(heading.parentElement).toHaveFocus());
+  });
+
   it('hides the bottom navigation while the full-screen logging flow is open', async () => {
     const { user } = renderPoseidon('/');
     expect(

@@ -129,7 +129,7 @@ export function PlaceDetail() {
                     <span className="block truncate text-sm font-bold text-abyss">
                       {site.name}
                     </span>
-                    <span className="block text-xs font-medium text-abyss/50">
+                    <span className="block text-xs font-medium text-abyss/70">
                       {pluralize(site.diveCount, 'dive')} · last{' '}
                       {formatDate(site.lastDate)}
                     </span>
@@ -176,7 +176,7 @@ export function PlaceDetail() {
                       <span className="block truncate text-base font-bold text-abyss">
                         {dive.siteName}
                       </span>
-                      <span className="block text-xs font-medium text-abyss/55">
+                      <span className="block text-xs font-medium text-abyss/70">
                         {formatDate(dive.date)} · {formatDepth(dive.maxDepth)} ·{' '}
                         {formatDuration(dive.durationMinutes)}
                       </span>
