@@ -48,7 +48,7 @@ Technical runtime coverage is complete; current visual approval and display cove
 
 - Mexican-Caribbean content pack: **3 regions, 24 dive sites/areas, 56 creatures**;
 - **56 mapped source-catalog entries**;
-- current integrated editorial state: **40 keep / 0 provisional / 16 remake**;
+- current integrated editorial state: **45 keep / 0 provisional / 11 remake**;
 - **56 canonical runtime manifests**, each with deterministic 192/512/1024 WebP variants;
 - **0 current content species** without a runtime manifest;
 - remake-flagged species render the shared fallback silhouette in the app rather than their manifest art — see #60 below;
@@ -144,15 +144,14 @@ The fallback family lives under `assets/fallbacks/marine-life/` with a hash mani
 
 ### #60 — coherent creature-art remake programme — incomplete
 
-The catalog records **40 keep / 0 provisional / 16 remake** after guarded promotion of 19 recorded approved replacements: Lane B's 9, Lane C's 6, and the final 4 accepted replacements. The earlier 21 keep sources remain selected. Source hashes and runtime manifests identify each promoted revision; all previous source files remain intact. This is a partial integration checkpoint; #60 remains open.
+The catalog records **45 keep / 0 provisional / 11 remake** after guarded promotion of 24 recorded approved replacements: Lane B's 9, Lane C's 6, the 4 accepted on 2026-10-01, and the last 5 of Lane A (approved 2026-10-23, integrated 2026-12-31). The earlier 21 keep sources remain selected. Source hashes and runtime manifests identify each promoted revision; all previous source files remain intact. This is a partial integration checkpoint; #60 remains open.
 
-Sixteen species remain pending:
+Eleven species remain pending:
 
-- five recovered Lane A review candidates still need explicit owner acceptance and normalization; their original 1254-pixel files are retained as historical inputs;
 - three Lane C candidates are corrupt, and their exact originals are unavailable;
 - all eight Lane D candidates remain unavailable.
 
-The five recovered Lane A files must not be counted as owner-accepted until the explicit acceptance and normalization step is complete. The unavailable or corrupt candidates remain unresolved; no replacement files or verdicts should be invented to close the count.
+The unavailable or corrupt candidates remain unresolved; no replacement files or verdicts should be invented to close the count.
 
 The original 21 retained design-reference candidates remain the style authority listed in `CLAUDE.md`; biological authority remains `docs/CREATURE_ART_QA_REFERENCES.md` plus high-confidence species imagery. The source-art review documents lane candidate snapshots and preserves immutable source history. Catalog/runtime promotion and changes to the source verdicts remain an explicit integration step after acceptance.
 
@@ -168,8 +167,8 @@ Engineering/deployment acceptance is automated. Keep #14 open until physical Pix
 
 ## Intended sequence
 
-1. complete explicit review/normalization for the five recovered Lane A candidates and resolve the three corrupt/unavailable Lane C and eight unavailable Lane D candidates;
-2. complete cross-library review and integrate only accepted immutable replacements, tracking the integrated 40 keep / 16 remake state until the remaining sixteen are resolved;
+1. resolve the three corrupt/unavailable Lane C and eight unavailable Lane D candidates;
+2. complete cross-library review and integrate only accepted immutable replacements, tracking the integrated 45 keep / 11 remake state until the remaining eleven are resolved;
 3. promote accepted replacements through the guarded runtime pipeline and verify canonical variants;
 4. consider #34 transparent-raster derivation from approved realistic masters where useful;
 5. perform and record #14 physical Pixel acceptance when desired;
