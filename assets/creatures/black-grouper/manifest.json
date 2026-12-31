@@ -8,29 +8,29 @@
     "variants": {
       "gallery": {
         "aspectRatio": 1.0,
-        "bytes": 25814,
+        "bytes": 41202,
         "height": 512,
         "mediaType": "image/webp",
         "path": "gallery.webp",
-        "sha256": "17ecefea3aaca43d12567ea188d1322578cdd7ddb1604b9a9de438ce6007b4e7",
+        "sha256": "85c370e9b6c21c0ca999ee2db0d8032cf7f0d20364185ddef6ccc708a39d2a5c",
         "width": 512
       },
       "hero": {
         "aspectRatio": 1.0,
-        "bytes": 212692,
+        "bytes": 143436,
         "height": 1024,
         "mediaType": "image/webp",
         "path": "hero.webp",
-        "sha256": "ee8789b99e65d05ad4bab93b62f7ee9dbfa504dea36f2ea23be531de50669c73",
+        "sha256": "a866755da4ec98bb004a0be0e392b77a848c985b3ca31dfed38cbe1124c51506",
         "width": 1024
       },
       "thumb": {
         "aspectRatio": 1.0,
-        "bytes": 2324,
+        "bytes": 7530,
         "height": 192,
         "mediaType": "image/webp",
         "path": "thumb.webp",
-        "sha256": "b1e2b3acf99f93d280437a2a1dcc63b9a7db643627d932c7079da1c8dbd47402",
+        "sha256": "af9be5903531c03bc5dfabee42680a597d56f16f222aa65e4f8a4848f0568429",
         "width": 192
       }
     }
@@ -38,11 +38,11 @@
   "creatureId": "black-grouper",
   "source": {
     "aspectRatio": 1.0,
-    "bytes": 337122,
+    "bytes": 927562,
     "format": "webp",
     "height": 1024,
     "mode": "opaque-scene",
-    "sha256": "29f174af525f9a9893e5e3064817ae9e0dcba85722f47d56e2edc7c58802dcf1",
+    "sha256": "05b8fdd5293df25cd205c61aa909e8bad01037b25ef77009812832734b9ed35b",
     "width": 1024
   },
   "version": 1
