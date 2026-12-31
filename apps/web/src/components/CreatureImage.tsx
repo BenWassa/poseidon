@@ -6,7 +6,8 @@
  * surfaces request `hero`; geometry is reserved from the manifest aspect ratio
  * before anything loads, images outside the first screen are lazy; and a
  * missing, placeholder or failed asset falls back to `CreatureMark` so a broken
- * image can never reach the screen.
+ * image can never reach the screen. Hero files are not downloaded ahead of time,
+ * so a hero that can't load shows the gallery file first, which is.
  */
 import { useState } from 'react';
 
@@ -58,14 +59,20 @@ export function CreatureImage({
   plate = true,
   shape,
 }: CreatureImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<readonly string[]>([]);
   const artwork = creature.artwork;
-  const source = artwork?.status === 'curated' ? artwork[variant] : undefined;
+  const candidates =
+    artwork?.status !== 'curated'
+      ? []
+      : variant === 'hero'
+        ? [artwork.hero, artwork.gallery]
+        : [artwork[variant]];
+  const source = candidates.find((url) => url && !failed.includes(url));
   const aspectRatio =
     artwork?.aspectRatio && artwork.aspectRatio > 0 ? artwork.aspectRatio : 1;
   const edge = VARIANT_PIXELS[variant];
 
-  const showArtwork = Boolean(source) && !failed;
+  const showArtwork = Boolean(source);
   const showMark = !showArtwork || plate;
   const resolvedShape = shape ?? (variant === 'thumb' ? 'circle' : 'tile');
   const mask = resolvedShape === 'circle' ? 'rounded-full' : 'rounded-tile';
@@ -90,7 +97,9 @@ export function CreatureImage({
           height={Math.round(edge / aspectRatio)}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => {
+            if (source) setFailed((urls) => [...urls, source]);
+          }}
           className="absolute inset-0 h-full w-full object-contain"
           data-testid="creature-artwork"
         />
