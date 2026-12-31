@@ -14,6 +14,15 @@
  *    that as "safe to migrate local data up" would let a flaky first load on
  *    a new device silently overwrite real remote history. Migration only
  *    ever runs off a server-CONFIRMED read.
+ *
+ * Two more follow from the merge in `read()`, which sends local history up:
+ *
+ * 3. The local shadow belongs to one account. It is keyed by uid, because a
+ *    shared key would merge the previous diver's log into the next one's cloud
+ *    record as soon as a second account signed in on the same device.
+ * 4. A cloud record this build cannot read (written by a newer version, or
+ *    malformed) is not a missing one. Nothing is sent over it; the device keeps
+ *    its own copy until a build that can read both merges them.
  */
 import {
   type DocumentData,
@@ -25,6 +34,7 @@ import {
 } from 'firebase/firestore';
 
 import {
+  DEFAULT_STORAGE_KEY,
   LocalStoragePersistence,
   PoseidonPersistenceError,
   migratePersistedState,
@@ -102,12 +112,17 @@ function mergeState(
 
 export class FirestorePersistence implements PersistenceAdapter {
   private readonly docRef;
-  private readonly localShadow = new LocalStoragePersistence(
-    window.localStorage,
-  );
+  private readonly shadowKey: string;
+  private readonly localShadow: LocalStoragePersistence;
+  private remoteUnreadable = false;
 
   constructor(uid: string) {
     this.docRef = doc(db, 'users', uid);
+    this.shadowKey = `${DEFAULT_STORAGE_KEY}.${uid}`;
+    this.localShadow = new LocalStoragePersistence(
+      window.localStorage,
+      this.shadowKey,
+    );
   }
 
   async read(): Promise<unknown | null> {
@@ -122,7 +137,14 @@ export class FirestorePersistence implements PersistenceAdapter {
       const remote = safeMigrate(
         serverSnap.exists() ? serverSnap.data() : null,
       );
-      const rawLocal = await this.localShadow.read();
+      this.remoteUnreadable = serverSnap.exists() && remote === null;
+      const rawLocal = await this.readShadow();
+      if (this.remoteUnreadable) {
+        console.error(
+          'Poseidon: this version cannot read the cloud record, so sync is paused. New dives stay on this device.',
+        );
+        return rawLocal;
+      }
       const local = safeMigrate(rawLocal);
       const { state: merged, changed } = mergeState(remote, local);
 
@@ -139,11 +161,36 @@ export class FirestorePersistence implements PersistenceAdapter {
     // cached, then to the local shadow.
     try {
       const cacheSnap = await getDocFromCache(this.docRef);
-      if (cacheSnap.exists()) return cacheSnap.data();
+      if (cacheSnap.exists()) {
+        const cached: unknown = cacheSnap.data();
+        if (safeMigrate(cached) !== null) return cached;
+        this.remoteUnreadable = true;
+      }
     } catch {
       // Nothing cached for this document yet.
     }
-    return this.localShadow.read();
+    return this.readShadow();
+  }
+
+  /**
+   * Before the shadow was keyed by account, every account shared one key. The
+   * first account to open the app afterwards takes that copy over and removes
+   * it, so it can never be offered to a second one.
+   */
+  private async readShadow(): Promise<unknown | null> {
+    const own = await this.localShadow.read();
+    if (own !== null) return own;
+
+    const shared = new LocalStoragePersistence(window.localStorage);
+    const adopted = await shared.read();
+    if (adopted === null) return null;
+    try {
+      window.localStorage.setItem(this.shadowKey, JSON.stringify(adopted));
+      await shared.remove();
+    } catch {
+      // No room for a second copy: keep the original and try again next time.
+    }
+    return adopted;
   }
 
   async write(state: PersistedPersonalStateV2): Promise<void> {
@@ -162,6 +209,7 @@ export class FirestorePersistence implements PersistenceAdapter {
    * app offline (see class doc comment #1).
    */
   private pushRemote(state: PersistedPersonalStateV2): void {
+    if (this.remoteUnreadable) return;
     setDoc(this.docRef, state).catch((error: unknown) => {
       console.error(
         'Poseidon: Firestore sync failed; local copy is safe.',

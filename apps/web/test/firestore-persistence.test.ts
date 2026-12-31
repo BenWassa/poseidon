@@ -89,7 +89,9 @@ describe('FirestorePersistence', () => {
     );
 
     expect(
-      JSON.parse(window.localStorage.getItem('poseidon.personal') ?? 'null'),
+      JSON.parse(
+        window.localStorage.getItem('poseidon.personal.uid-1') ?? 'null',
+      ),
     ).toMatchObject({
       dives: [{ id: 'd1' }],
     });
@@ -168,6 +170,80 @@ describe('FirestorePersistence', () => {
       'local-only',
       'remote-only',
     ]);
+  });
+
+  it('never offers one account history to the next account on the same device', async () => {
+    vi.mocked(getDocFromServer).mockResolvedValue(missingSnapshot());
+
+    const first = new FirestorePersistence('uid-1');
+    await first.write(
+      state({ dives: [dive('first', '2026-01-01T00:00:00.000Z')] }),
+    );
+    vi.mocked(setDoc).mockClear();
+
+    const second = new FirestorePersistence('uid-2');
+    expect(await second.read()).toBeNull();
+    expect(setDoc).not.toHaveBeenCalled();
+    expect(await first.read()).toMatchObject({ dives: [{ id: 'first' }] });
+  });
+
+  it('hands the old shared copy to the first account only, online or offline', async () => {
+    window.localStorage.setItem(
+      'poseidon.personal',
+      JSON.stringify(
+        state({ dives: [dive('shared', '2026-01-01T00:00:00.000Z')] }),
+      ),
+    );
+    vi.mocked(getDocFromServer).mockRejectedValue(new Error('unavailable'));
+    vi.mocked(getDocFromCache).mockRejectedValue(new Error('no cache'));
+
+    expect(await new FirestorePersistence('uid-1').read()).toMatchObject({
+      dives: [{ id: 'shared' }],
+    });
+    expect(window.localStorage.getItem('poseidon.personal')).toBeNull();
+    expect(await new FirestorePersistence('uid-2').read()).toBeNull();
+    expect(await new FirestorePersistence('uid-1').read()).toMatchObject({
+      dives: [{ id: 'shared' }],
+    });
+  });
+
+  it('pauses sync instead of overwriting a cloud record it cannot read', async () => {
+    const silenced = vi.spyOn(console, 'error').mockImplementation(() => {});
+    window.localStorage.setItem(
+      'poseidon.personal.uid-1',
+      JSON.stringify(
+        state({ dives: [dive('local', '2026-01-01T00:00:00.000Z')] }),
+      ),
+    );
+    vi.mocked(getDocFromServer).mockResolvedValue(
+      existingSnapshot({ schemaVersion: 99, dives: [], userCreatures: [] }),
+    );
+
+    const persistence = new FirestorePersistence('uid-1');
+    expect(await persistence.read()).toMatchObject({
+      dives: [{ id: 'local' }],
+    });
+    await persistence.write(
+      state({ dives: [dive('new', '2026-01-02T00:00:00.000Z')] }),
+    );
+
+    expect(setDoc).not.toHaveBeenCalled();
+    expect(
+      JSON.parse(
+        window.localStorage.getItem('poseidon.personal.uid-1') ?? 'null',
+      ),
+    ).toMatchObject({ dives: [{ id: 'new' }] });
+
+    // The same holds offline, where a queued write would land later.
+    vi.mocked(getDocFromServer).mockRejectedValue(new Error('unavailable'));
+    vi.mocked(getDocFromCache).mockResolvedValue(
+      existingSnapshot({ schemaVersion: 99, dives: [], userCreatures: [] }),
+    );
+    const offline = new FirestorePersistence('uid-1');
+    expect(await offline.read()).toMatchObject({ dives: [{ id: 'new' }] });
+    await offline.write(state());
+    expect(setDoc).not.toHaveBeenCalled();
+    silenced.mockRestore();
   });
 
   it('does not re-write to Firestore when local and remote already agree', async () => {
